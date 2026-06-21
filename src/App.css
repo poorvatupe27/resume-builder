@@ -1,0 +1,145 @@
+/* ============================================================
+   APP LAYOUT STYLES
+   Main application layout with split-panel design
+   ============================================================ */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Main Content Area ---------- */
+.app-main {
+  flex: 1;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+}
+
+/* ---------- Mobile View Toggle ---------- */
+.mobile-toggle {
+  display: none;
+  margin-bottom: var(--space-lg);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-lg);
+  padding: 4px;
+}
+
+.mobile-toggle-btn {
+  flex: 1;
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: calc(var(--radius-lg) - 4px);
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.mobile-toggle-btn.active {
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.mobile-toggle-btn:not(.active):hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- Split Panel Layout ---------- */
+.app-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* ---------- Form Panel ---------- */
+.form-panel {
+  animation: slideInLeft 0.4s ease-out;
+}
+
+/* ---------- Preview Panel ---------- */
+.preview-panel {
+  position: sticky;
+  top: var(--space-lg);
+  animation: slideInRight 0.4s ease-out;
+}
+
+.preview-actions {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.preview-wrapper {
+  background: var(--surface);
+  border-radius: 4px; /* Subtle paper feel without being too sharp */
+  overflow: hidden;
+  box-shadow: var(--shadow-sm); /* Blend naturally, no extreme floating */
+  border: 1px solid var(--border);
+  /* A4 aspect ratio hint */
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+/* ---------- Responsive Design ---------- */
+@media (max-width: 1024px) {
+  .app-content {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+  }
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    padding: var(--space-md);
+  }
+
+  .mobile-toggle {
+    display: flex;
+  }
+
+  .app-content {
+    grid-template-columns: 1fr;
+  }
+
+  .form-panel {
+    display: block;
+  }
+
+  .preview-panel {
+    position: relative;
+    top: 0;
+    display: block;
+  }
+
+  .form-panel.hidden,
+  .preview-panel.hidden {
+    display: none;
+  }
+
+  .preview-wrapper {
+    max-height: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-main {
+    padding: var(--space-sm);
+  }
+
+  .preview-actions {
+    flex-direction: column;
+  }
+}
